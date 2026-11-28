@@ -2,7 +2,10 @@ cmake_minimum_required(VERSION 3.16)
 
 project(vision_homework LANGUAGES CXX)
 
-find_package(OpenCV REQUIRED COMPONENTS core imgcodecs imgproc geometry)
+# No COMPONENTS list: OpenCV 5 splits "geometry" into its own module while 4.x
+# keeps minAreaRect in imgproc, so requesting components explicitly breaks one
+# of the two versions. Linking all found modules keeps both working.
+find_package(OpenCV REQUIRED)
 
 add_executable(vision_homework
     src/main.cpp

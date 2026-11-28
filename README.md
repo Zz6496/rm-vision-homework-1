@@ -12,6 +12,10 @@
 - `assets/`：作业提供的输入图。
 - `outputs/`：程序运行后保存结果图和调试掩膜。
 
+## OpenCV 版本兼容
+
+`CMakeLists.txt` 不指定 `COMPONENTS`，`main.cpp` 用 `__has_include` 判断 `opencv2/geometry/2d.hpp`（该头文件只有 OpenCV 5 提供）。因此 OpenCV 4.x 与 5.x 都能构建。本次验证环境为 MSYS2 UCRT64 + OpenCV 5.0.0。
+
 ## Windows 环境（VS Code + MinGW）
 
 建议使用 MSYS2 的 UCRT64 工具链，并在同一个环境中安装 GCC、CMake、Ninja 和 OpenCV。OpenCV 库与编译器运行时需要匹配；不要把一个 MinGW 环境的编译器与另一个环境的 OpenCV 二进制库混用。

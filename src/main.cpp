@@ -1,5 +1,9 @@
 #include <opencv2/core.hpp>
+// OpenCV 5 moved RotatedRect / minAreaRect into a separate "geometry" module.
+// OpenCV 4.x still keeps them in imgproc, so include it only when available.
+#if __has_include(<opencv2/geometry/2d.hpp>)
 #include <opencv2/geometry/2d.hpp>
+#endif
 #include <opencv2/imgcodecs.hpp>
 #include <opencv2/imgproc.hpp>
 
